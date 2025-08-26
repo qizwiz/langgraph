@@ -4,7 +4,7 @@ Example demonstrating the formally verified tool message handler
 """
 
 import asyncio
-from verified_tool_message_handler import AsyncVerifiedToolMessageHandler, ToolMessageType
+from langgraph.utilities.verified_tool_message_handler import AsyncVerifiedToolMessageHandler, ToolMessageType
 
 async def simulate_tool_execution():
     """Simulate a tool execution with the verified handler"""

@@ -11,9 +11,9 @@ This implementation provides mathematical guarantees (verified in Coq) that:
 
 import asyncio
 import logging
-from typing import Any, Dict, List, Optional, Union
 from dataclasses import dataclass, field
 from enum import Enum
+from typing import Any, Optional
 
 # Configure logging
 logging.basicConfig(level=logging.INFO)
@@ -43,7 +43,7 @@ class ToolMessage:
     message_type: ToolMessageType
     content: Any
     timestamp: float
-    metadata: Dict[str, Any] = field(default_factory=dict)
+    metadata: dict[str, Any] = field(default_factory=dict)
 
 @dataclass
 class ToolExecution:
@@ -51,7 +51,7 @@ class ToolExecution:
     execution_id: str
     tool_name: str
     state: ToolExecutionState
-    messages: List[ToolMessage] = field(default_factory=list)
+    messages: list[ToolMessage] = field(default_factory=list)
     exception_occurred: bool = False
     exception_type: Optional[ExceptionType] = None
     result: Optional[Any] = None
@@ -67,8 +67,8 @@ class VerifiedToolMessageHandler:
     """
     
     def __init__(self):
-        self.executions: Dict[str, ToolExecution] = {}
-        self.message_buffer: Dict[str, List[ToolMessage]] = {}
+        self.executions: dict[str, ToolExecution] = {}
+        self.message_buffer: dict[str, list[ToolMessage]] = {}
     
     def start_tool_execution(self, execution_id: str, tool_name: str, input_message: Any) -> ToolExecution:
         """Start a tool execution with formal message preservation"""
@@ -149,7 +149,7 @@ class VerifiedToolMessageHandler:
         logger.info(f"Tool execution {execution_id} completed successfully")
         return execution
     
-    def get_execution_messages(self, execution_id: str) -> List[ToolMessage]:
+    def get_execution_messages(self, execution_id: str) -> list[ToolMessage]:
         """Get all messages for an execution (formally verified to be complete)"""
         if execution_id not in self.executions:
             return []
